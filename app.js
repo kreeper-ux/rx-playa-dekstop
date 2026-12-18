@@ -448,7 +448,7 @@
   }
   document.querySelectorAll('a[download]').forEach(function (a) {
     a.addEventListener('click', function () {
-      showToast('Загрузка RX-Playa-Setup-1.2.1.exe началась…');
+      showToast('Загрузка RX-Playa-Setup-1.3.0.exe началась…');
     });
   });
 
