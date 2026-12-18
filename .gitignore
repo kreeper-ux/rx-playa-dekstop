@@ -1,0 +1,8 @@
+# Large installers (published via GitHub Releases, not Git)
+downloads/
+*.exe
+*.blockmap
+
+# Local/deploy metadata
+.surge/
+*.lnk
