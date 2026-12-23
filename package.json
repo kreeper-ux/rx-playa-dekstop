@@ -2,7 +2,7 @@
   "name": "rx-playa-site",
   "version": "1.0.0",
   "private": true,
-  "description": "RX Playa download website with a live mouse-reactive background",
+  "description": "RX Playa download website",
   "type": "module",
   "scripts": {
     "start": "node serve.mjs"

@@ -4,373 +4,120 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#050505">
+  <meta name="theme-color" content="#0b0b0d">
   <title>RX Playa — музыкальный плеер для Windows</title>
-  <meta name="description" content="RX Playa — бесплатный монохромный музыкальный плеер для Windows: полные треки, RX Wave, 10-полосный эквалайзер, караоке-тексты, Listen Together и локальная медиатека. Скачайте установщик 1.3.0.">
+  <meta name="description" content="Бесплатный музыкальный плеер для Windows: «Моя волна», полные треки, своя медиатека, эквалайзер и синхронные тексты песен.">
+  <meta property="og:title" content="RX Playa — музыкальный плеер для Windows">
+  <meta property="og:description" content="«Моя волна», полные треки, своя медиатека, эквалайзер и тексты песен.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kreeper-ux.github.io/rx-playa-dekstop/">
+  <meta property="og:image" content="https://kreeper-ux.github.io/rx-playa-dekstop/assets/shots/home.webp">
   <link rel="icon" type="image/svg+xml" href="assets/icons/app-icon.svg">
-  <link rel="preload" href="assets/fonts/unbounded-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/unbounded-lat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=1.3.1">
 </head>
 <body>
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <header class="header">
+    <a class="brand" href="./"><img src="assets/icons/logo-mark.svg" alt="" width="30" height="30">RX Playa</a>
+    <nav aria-label="Разделы">
+      <a href="#features">Возможности</a>
+      <a href="#new">Что нового</a>
+      <a href="#faq">Вопросы</a>
+      <button class="btn" id="accountBtn" type="button">Войти</button>
+    </nav>
+  </header>
 
-  <div class="page">
-    <!-- ======================= HEADER ======================= -->
-    <header class="site-header" id="siteHeader">
-      <div class="header-inner">
-        <a class="brand" href="#top" aria-label="RX Playa — на главную">
-          <span class="brand-mark"><img src="assets/icons/logo-mark.svg" alt=""></span>
-          <span class="brand-text">RX&nbsp;Playa</span>
-          <span class="brand-tag">Desktop 1.3.0</span>
-        </a>
-        <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
-          <a href="#features">Возможности</a>
-          <a href="#showcase">Интерфейс</a>
-          <a href="#download">Скачать</a>
-          <a href="#faq">Вопросы</a>
-        </nav>
-        <div class="header-actions">
-          <a class="btn btn-sm btn-primary" href="https://github.com/kreeper-ux/rx-playa-dekstop/releases/download/v1.3.0/RX-Playa-Setup-1.3.0.exe" download>
-            <span class="btn-ico" data-icon="download"></span>Скачать
-          </a>
-          <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false">
-            <span></span><span></span>
-          </button>
-        </div>
+  <main>
+    <div class="hero">
+      <div class="wave" id="wave"></div>
+      <div class="hero-text">
+        <h1>RX Playa</h1>
+        <p>Музыкальный плеер для Windows. Включите волну, а следующий трек он подберёт сам.</p>
+        <a class="btn primary large" href="https://github.com/kreeper-ux/rx-playa-dekstop/releases/download/v1.3.1/RX-Playa-Setup-1.3.1.exe">Скачать бесплатно</a>
+        <small>Версия 1.3.1 для Windows 10 и 11, 180 МБ</small>
       </div>
-    </header>
+    </div>
 
-    <main id="top">
-      <!-- ======================= HERO ======================= -->
-      <section class="hero">
-        <div class="hero-copy">
-          <a class="announce" href="#download">
-            <span class="announce-dot"></span>
-            <span>RX Playa 1.3.0 уже доступна — установщик для Windows</span>
-            <span class="announce-arrow" data-icon="arrowRight"></span>
-          </a>
-          <h1 class="hero-title">
-            <span class="line">Музыка в стиле</span>
-            <span class="line gradient-text">Monochrome.</span>
-          </h1>
-          <p class="hero-sub">
-            Мощный музыкальный плеер для Windows в чёрно-белом дизайне.
-            Полные треки без превью и ключей, бесконечная волна RX Wave,
-            10-полосный эквалайзер, караоке-тексты и совместное прослушивание — в одном лёгком окне.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="https://github.com/kreeper-ux/rx-playa-dekstop/releases/download/v1.3.0/RX-Playa-Setup-1.3.0.exe" download id="heroDownload">
-              <span class="btn-ico" data-icon="download"></span>
-              Скачать для Windows
-            </a>
-            <a class="btn btn-ghost btn-lg" href="#features">
-              Смотреть возможности
-              <span class="btn-ico" data-icon="arrowDown"></span>
-            </a>
-          </div>
-          <div class="hero-meta">
-            <span><i class="dot"></i>Windows 10 / 11 · x64</span>
-            <span><i class="dot"></i>Установщик 1.3.0</span>
-            <span><i class="dot"></i>Бесплатно</span>
-          </div>
-        </div>
+    <div class="shot"><img src="assets/shots/home.webp" width="1440" height="900" alt="Главный экран RX Playa: «Моя волна», выбор настроения и быстрые миксы"></div>
 
-        <div class="hero-visual" id="heroVisual">
-          <div class="window-frame glass tilt-target" id="heroTilt">
-            <div class="window-bar">
-              <span class="wb-dots"><i></i><i></i><i></i></span>
-              <span class="wb-title">RX Playa — Главная</span>
-              <span class="wb-ver">DESKTOP 1.3.0</span>
-            </div>
-            <div class="window-shot">
-              <img src="assets/shots/home.png" alt="Главный экран RX Playa: приветствие, RX Wave, быстрые миксы и медиатека" loading="eager">
-            </div>
-            <div class="window-shine" aria-hidden="true"></div>
-          </div>
-          <div class="float-card fc-1 glass">
-            <span class="fc-ico" data-icon="wave"></span>
-            <span><b>RX Wave</b><small>бесконечный поток</small></span>
-          </div>
-          <div class="float-card fc-2 glass">
-            <span class="fc-ico" data-icon="sliders"></span>
-            <span><b>10-band DSP</b><small>эквалайзер и нормализация</small></span>
-          </div>
-          <div class="float-card fc-3 glass">
-            <span class="fc-ico" data-icon="mic"></span>
-            <span><b>Караоке</b><small>синхронный текст</small></span>
-          </div>
-        </div>
-      </section>
+    <section class="block" id="features">
+      <h2>Всё, что нужно для музыки</h2>
+      <dl class="features">
+        <div><dt>Моя волна</dt><dd>Бесконечный поток под настроение или жанр. Плеер следит, чтобы треки не повторялись.</dd></div>
+        <div><dt>Полные треки</dt><dd>Поиск по YouTube Music и ссылки Spotify. Ключи и подписка не нужны.</dd></div>
+        <div><dt>Своя медиатека</dt><dd>MP3, FLAC, WAV, M4A, OGG и другие файлы с компьютера. Теги и обложки подхватятся сами.</dd></div>
+        <div><dt>Эквалайзер</dt><dd>10 полос, 13 пресетов, выравнивание громкости и плавные переходы для ваших файлов.</dd></div>
+        <div><dt>Тексты песен</dt><dd>Строки подсвечиваются в такт. Нажмите на строку, чтобы перейти к этому месту.</dd></div>
+        <div><dt>Без сбора данных</dt><dd>Аккаунт, любимое и история хранятся на вашем компьютере.</dd></div>
+      </dl>
+    </section>
 
-      <!-- ======================= STATS ======================= -->
-      <section class="stats-strip" aria-label="Ключевые цифры">
-        <div class="stat"><b data-count="10">10</b><span>полос эквалайзера</span></div>
-        <div class="stat"><b>∞</b><span>треков онлайн</span></div>
-        <div class="stat"><b data-count="8">8</b><span>форматов аудио</span></div>
-        <div class="stat"><b data-count="12">12</b><span>настроений RX Wave</span></div>
-        <div class="stat"><b>1</b><span>окно для всего</span></div>
-      </section>
+    <div class="shot after"><img src="assets/shots/nowplaying.webp" width="1440" height="900" loading="lazy" alt="Экран «Сейчас играет»: обложка, управление и синхронный текст песни"></div>
 
-      <!-- ======================= DOWNLOAD ======================= -->
-      <section class="section" id="download">
-        <div class="section-head">
-          <span class="eyebrow">// Скачать</span>
-          <h2 class="section-title">Установите RX Playa за минуту</h2>
-          <p class="section-sub">Один установщик для Windows 10 и 11 (64-бит). После установки на Рабочем столе появится ярлык RX Playa.</p>
-        </div>
-        <div class="download-grid">
-          <div class="download-card glass">
-            <div class="dl-head">
-              <span class="dl-ico" data-icon="monitorSpeaker"></span>
-              <div>
-                <div class="dl-name">RX Playa для Windows</div>
-                <div class="dl-ver">Версия 1.3.0 · установщик (NSIS) · x64</div>
-              </div>
-              <span class="badge-latest">Актуальная</span>
-            </div>
-            <a class="btn btn-primary btn-xl" href="https://github.com/kreeper-ux/rx-playa-dekstop/releases/download/v1.3.0/RX-Playa-Setup-1.3.0.exe" download>
-              <span class="btn-ico" data-icon="download"></span>
-              Скачать RX-Playa-Setup-1.3.0.exe
-            </a>
-            <div class="dl-meta">
-              <span><b>245 МБ</b> размер</span>
-              <span><b>Windows 10/11</b> ОС</span>
-              <span><b>1.3.0</b> версия</span>
-            </div>
-            <p class="dl-hint">Если Windows покажет окно SmartScreen, нажмите «Подробнее» → «Выполнить в любом случае» — установщик не подписан сертификатом.</p>
-          </div>
-          <ol class="steps">
-            <li>
-              <span class="step-n">01</span>
-              <div><b>Скачайте установщик</b><p>Нажмите кнопку выше — начнётся загрузка RX-Playa-Setup-1.3.0.exe.</p></div>
-            </li>
-            <li>
-              <span class="step-n">02</span>
-              <div><b>Запустите и установите</b><p>Выберите папку установки. Ярлыки появятся на Рабочем столе и в меню «Пуск».</p></div>
-            </li>
-            <li>
-              <span class="step-n">03</span>
-              <div><b>Войдите или создайте аккаунт</b><p>Укажите почту и пароль при первом запуске — и запускайте RX Wave.</p></div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- ======================= FEATURES ======================= -->
-      <section class="section" id="features">
-        <div class="section-head">
-          <span class="eyebrow">// Возможности</span>
-          <h2 class="section-title">Всё для музыки — без лишнего</h2>
-          <p class="section-sub">Каждая функция сделана так, чтобы музыка играла без пауз, а интерфейс оставался спокойным и быстрым.</p>
-        </div>
-        <div class="bento">
-          <article class="bento-card glass span-2">
-            <span class="card-ico" data-icon="play"></span>
-            <h3>Полные треки без ограничений</h3>
-            <p>Никаких 30-секундных превью, Client ID и API-ключей. Введите название или исполнителя — RX Playa найдёт трек и проиграет его целиком.</p>
-            <div class="card-tags"><span>без ключей</span><span>без превью</span><span>поиск по названию</span><span>ссылки на треки</span></div>
-          </article>
-          <article class="bento-card glass">
-            <span class="card-ico" data-icon="wave"></span>
-            <h3>RX Wave</h3>
-            <p>Бесконечное радио: 12 настроений, жанры, свои ключевые слова и «уровень открытия». Волна не повторяет уже прозвучавшее.</p>
-          </article>
-          <article class="bento-card glass">
-            <span class="card-ico" data-icon="sliders"></span>
-            <h3>Эквалайзер и DSP</h3>
-            <p>10 полос, пресеты, предусилитель, живaя нормализация громкости, кроссфейд и SmartFade, скорость воспроизведения и анализ сигнала.</p>
-          </article>
-          <article class="bento-card glass">
-            <span class="card-ico" data-icon="mic"></span>
-            <h3>Караоке-текст</h3>
-            <p>Синхронизированный текст с плавной подсветкой активной строки и автопрокруткой в полноэкранном режиме «Сейчас играет».</p>
-          </article>
-          <article class="bento-card glass">
-            <span class="card-ico" data-icon="users"></span>
-            <h3>Listen Together</h3>
-            <p>Слушайте вместе: создайте комнату, поделитесь кодом или приглашением. Синхронное воспроизведение, очередь комнаты и реакции.</p>
-          </article>
-          <article class="bento-card glass span-2">
-            <span class="card-ico" data-icon="hardDrive"></span>
-            <h3>Локальная медиатека</h3>
-            <p>Добавляйте файлы и целые папки или просто перетащите их в окно. MP3, FLAC, WAV, M4A, AAC, OGG, OPUS и WMA — с тегами, обложками, поиском, сортировкой, любимым и историей.</p>
-            <div class="card-tags"><span>8 форматов</span><span>drag &amp; drop</span><span>любимое</span><span>недавние</span><span>очередь</span></div>
-          </article>
-          <article class="bento-card glass">
-            <span class="card-ico" data-icon="disc"></span>
-            <h3>Монохромный дизайн</h3>
-            <p>Строгая чёрно-белая тема, обложки в grayscale, динамический фон под трек, стеклянные панели и режим «меньше движения».</p>
-          </article>
-          <article class="bento-card glass span-2">
-            <span class="card-ico" data-icon="lock"></span>
-            <h3>Аккаунт и данные</h3>
-            <p>Вход по почте и паролю, регистрация при первом запуске. Настройки и медиатека хранятся локально, есть резервная копия и сброс.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- ======================= SHOWCASE ======================= -->
-      <section class="section" id="showcase">
-        <div class="section-head">
-          <span class="eyebrow">// Интерфейс</span>
-          <h2 class="section-title">Загляните внутрь</h2>
-          <p class="section-sub">Тёмное стекло, чёткая типографика и ничего, что отвлекало бы от музыки.</p>
-        </div>
-        <div class="showcase-tabs" role="tablist" aria-label="Экраны RX Playa">
-          <button class="sc-tab active" type="button" role="tab" data-shot="home" aria-selected="true">Главная</button>
-          <button class="sc-tab" type="button" role="tab" data-shot="wave" aria-selected="false">RX Wave</button>
-          <button class="sc-tab" type="button" role="tab" data-shot="nowplaying" aria-selected="false">Сейчас играет</button>
-          <button class="sc-tab" type="button" role="tab" data-shot="library" aria-selected="false">Медиатека</button>
-          <button class="sc-tab" type="button" role="tab" data-shot="party" aria-selected="false">Listen Together</button>
-          <button class="sc-tab" type="button" role="tab" data-shot="settings" aria-selected="false">Эквалайзер и DSP</button>
-        </div>
-        <div class="showcase-frame glass">
-          <div class="window-bar">
-            <span class="wb-dots"><i></i><i></i><i></i></span>
-            <span class="wb-title" id="scTitle">RX Playa — Главная</span>
-            <span class="wb-ver">1440 × 900</span>
-          </div>
-          <div class="sc-shot-wrap">
-            <img id="scShot" src="assets/shots/home.png" alt="Экран RX Playa">
-          </div>
-        </div>
-        <div class="sc-captions" id="scCaption">Приветствие, быстрые миксы, настроения и витрина треков — всё на одном экране.</div>
-      </section>
-
-      <!-- ======================= WHY ======================= -->
-      <section class="section" id="why">
-        <div class="section-head">
-          <span class="eyebrow">// Почему RX Playa</span>
-          <h2 class="section-title">Сделано по-другому. Намеренно.</h2>
-          <p class="section-sub">Лёгкий плеер для Windows, который не грузит систему и не прячет музыку за подписками.</p>
-        </div>
-        <div class="why-grid">
-          <article class="why-card">
-            <span class="why-num">01</span>
-            <h3>Быстро и без лагов</h3>
-            <p>Интерфейс обновляется с троттлингом, тяжёлые эффекты размытия убраны, анимации отключаются одним переключателем. Даже слабый ноутбук остаётся отзывчивым.</p>
-          </article>
-          <article class="why-card">
-            <span class="why-num">02</span>
-            <h3>Честные полные треки</h3>
-            <p>Треки звучат целиком: от первой до последней секунды. Встроенный движок воспроизведения работает незаметно — никаких сторонних страниц и окон поверх плеера.</p>
-          </article>
-          <article class="why-card">
-            <span class="why-num">03</span>
-            <h3>Всё хранится у вас</h3>
-            <p>Аккаунт, настройки, любимое и медиатека — локально на компьютере. Можно выгрузить резервную копию и перенести данные.</p>
-          </article>
-          <article class="why-card">
-            <span class="why-num">04</span>
-            <h3>Ничего лишнего</h3>
-            <p>Только музыка: без рекламы, лент, рекомендательных баннеров и упоминаний сервисов. Открыли — нажали play — слушаете.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- ======================= FAQ ======================= -->
-      <section class="section" id="faq">
-        <div class="section-head">
-          <span class="eyebrow">// Вопросы</span>
-          <h2 class="section-title">Частые вопросы</h2>
-        </div>
-        <div class="faq-list" id="faqList">
-          <details class="faq-item" open>
-            <summary>Что такое RX Playa?<span class="faq-plus"></span></summary>
-            <div class="faq-body"><p>RX Playa — бесплатный десктопный музыкальный плеер для Windows в монохромном дизайне. Он объединяет онлайн-поиск полных треков, бесконечное радио RX Wave, локальную медиатеку, эквалайзер, караоке-тексты и совместное прослушивание Listen Together.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary>Нужны ли ключи, Client ID или подписка?<span class="faq-plus"></span></summary>
-            <div class="faq-body"><p>Нет. Для поиска и воспроизведения полных треков ничего вводить не нужно. Достаточно создать аккаунт по почте и паролю при первом запуске.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary>На каких системах работает RX Playa?<span class="faq-plus"></span></summary>
-            <div class="faq-body"><p>Windows 10 и Windows 11, 64-бит. Установщик создаёт ярлыки на Рабочем столе и в меню «Пуск». Размер установщика — около 245 МБ.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary>Windows пишет «Не удалось проверить издателя» — что делать?<span class="faq-plus"></span></summary>
-            <div class="faq-body"><p>Установщик не подписан платным сертификатом, поэтому SmartScreen может показать предупреждение. Нажмите «Подробнее» и затем «Выполнить в любом случае».</p></div>
-          </details>
-          <details class="faq-item">
-            <summary>Будут ли треки играть целиком?<span class="faq-plus"></span></summary>
-            <div class="faq-body"><p>Да, без 30-секундных превью. Если конкретная запись запрещена к встраиванию, плеер автоматически переключится на следующий трек.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary>Как слушать музыку вместе с друзьями?<span class="faq-plus"></span></summary>
-            <div class="faq-body"><p>Откройте раздел Listen Together, создайте комнату и отправьте другу код или приглашение. Воспроизведение и очередь синхронизируются; ведущий управляет плеером, гости видят очередь и отправляют реакции.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary>Какие форматы аудио поддерживаются локально?<span class="faq-plus"></span></summary>
-            <div class="faq-body"><p>MP3, FLAC, WAV, M4A, AAC, OGG, OPUS и WMA. Файлы можно добавить кнопкой или перетащить прямо в окно приложения.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary>Работает ли эквалайзер для онлайн-треков?<span class="faq-plus"></span></summary>
-            <div class="faq-body"><p>DSP-тракт с 10-полосным эквалайзером, нормализацией и кроссфейдом применяется к демо-каталогу и локальным файлам. Онлайн-треки звучат с обычной скоростью; громкость и пауза работают для всех треков.</p></div>
-          </details>
-        </div>
-      </section>
-
-      <!-- ======================= CTA ======================= -->
-      <section class="cta">
-        <div class="cta-inner glass">
-          <span class="eyebrow">// Готовы слушать?</span>
-          <h2>Скачайте RX Playa<br><span class="gradient-text">и включите музыку.</span></h2>
-          <p>Установщик 1.3.0 для Windows 10/11 · около 245 МБ · бесплатно</p>
-          <a class="btn btn-primary btn-xl" href="https://github.com/kreeper-ux/rx-playa-dekstop/releases/download/v1.3.0/RX-Playa-Setup-1.3.0.exe" download>
-            <span class="btn-ico" data-icon="download"></span>
-            Скачать для Windows
-          </a>
-          <div class="cta-orbit" aria-hidden="true"></div>
-        </div>
-      </section>
-    </main>
-
-    <!-- ======================= FOOTER ======================= -->
-    <footer class="site-footer">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a class="brand" href="#top">
-            <span class="brand-mark"><img src="assets/icons/logo-mark.svg" alt=""></span>
-            <span class="brand-text">RX&nbsp;Playa</span>
-          </a>
-          <p>Музыка без границ. Монохромный плеер для Windows: полные треки, RX Wave, DSP, караоке и Listen Together.</p>
-          <a class="btn btn-sm btn-primary" href="https://github.com/kreeper-ux/rx-playa-dekstop/releases/download/v1.3.0/RX-Playa-Setup-1.3.0.exe" download><span class="btn-ico" data-icon="download"></span>Скачать 1.3.0</a>
-        </div>
-        <div class="footer-cols">
-          <div class="footer-col">
-            <h4>Продукт</h4>
-            <a href="#features">Возможности</a>
-            <a href="#showcase">Интерфейс</a>
-            <a href="#download">Скачать</a>
-            <a href="#why">Почему RX Playa</a>
-          </div>
-          <div class="footer-col">
-            <h4>Возможности</h4>
-            <a href="#features">RX Wave</a>
-            <a href="#features">Эквалайзер и DSP</a>
-            <a href="#features">Караоке-текст</a>
-            <a href="#features">Listen Together</a>
-          </div>
-          <div class="footer-col">
-            <h4>Поддержка</h4>
-            <a href="#faq">Частые вопросы</a>
-            <a href="#download">Установка</a>
-            <a href="#showcase">Экраны</a>
-          </div>
-        </div>
+    <section class="block split" id="new">
+      <div>
+        <h2>Что нового в 1.3.1</h2>
+        <p class="lead">Плеер стал проще и красивее. <a class="link" href="https://github.com/kreeper-ux/rx-playa-dekstop/releases/tag/v1.3.1">Полный список изменений</a></p>
       </div>
-      <div class="footer-bottom">
-        <span>© 2026 RX Playa. Все права защищены.</span>
-        <span>Сделано с любовью к музыке · Windows 10/11</span>
+      <ul class="news">
+        <li><b>Живая волна.</b> Светящееся облако движется в такт музыке и берёт цвет от обложки или настроения.</li>
+        <li><b>Новый дизайн.</b> Спокойный тёмный интерфейс, цветные обложки, поиск и эквалайзер сразу в меню.</li>
+        <li><b>Меньше лишнего.</b> Убраны совместное прослушивание, SoundCloud и декоративные эффекты.</li>
+      </ul>
+    </section>
+
+    <section class="block split" id="faq">
+      <h2>Вопросы</h2>
+      <div>
+        <details><summary>Windows предупреждает о неизвестном издателе. Что делать?</summary><p>Установщик не подписан платным сертификатом, поэтому SmartScreen может его остановить. Если вы скачали файл с этой страницы или из релизов на GitHub, нажмите «Подробнее», затем «Выполнить в любом случае».</p></details>
+        <details><summary>Работает ли эквалайзер для онлайн-треков?</summary><p>Нет. Эквалайзер, нормализация и плавные переходы действуют на локальные файлы и демо-треки. Для онлайн-треков доступны громкость, пауза и перемотка.</p></details>
+        <details><summary>Что будет с моими данными при обновлении с 1.3.0?</summary><p>Локальная медиатека, любимое и настройки останутся. Удалятся только сохранённые треки SoundCloud: этого источника больше нет.</p></details>
+        <details><summary>Аккаунт на сайте и в приложении один и тот же?</summary><p>Нет, они не связаны. Аккаунт на сайте живёт в этом браузере, аккаунт в приложении живёт на вашем компьютере.</p></details>
       </div>
-    </footer>
-  </div>
+    </section>
+  </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="footer">
+    <span>RX Playa 1.3.1, лицензия GPL-3.0</span>
+    <div>
+      <a href="https://github.com/kreeper-ux/rx-playa-dekstop/releases">Все версии</a>
+      <a href="https://github.com/kreeper-ux/rx-playa-dekstop">GitHub</a>
+    </div>
+  </footer>
 
-  <script src="app.js"></script>
+  <dialog id="account" aria-labelledby="accountTitle">
+    <div class="dialog-head">
+      <h2 id="accountTitle">Вход</h2>
+      <button class="close" id="accountClose" type="button" aria-label="Закрыть">×</button>
+    </div>
+
+    <div id="guest">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-mode="login" aria-selected="true">Вход</button>
+        <button type="button" role="tab" data-mode="register" aria-selected="false">Регистрация</button>
+      </div>
+      <form id="accountForm" novalidate>
+        <label id="nameField" hidden>Имя<input name="name" maxlength="28" autocomplete="nickname" placeholder="Как вас называть"></label>
+        <label>Почта<input name="email" type="email" autocomplete="email" spellcheck="false" placeholder="name@example.com"></label>
+        <label>Пароль<input name="password" type="password" autocomplete="current-password" placeholder="Минимум 6 символов"></label>
+        <div class="error" id="accountError" role="alert" hidden></div>
+        <button class="btn primary" id="accountSubmit" type="submit">Войти</button>
+      </form>
+    </div>
+
+    <div id="profile" hidden>
+      <div class="profile"><span class="avatar" id="avatar"></span><div><b id="profileName"></b><span id="profileEmail"></span></div></div>
+      <div class="profile-actions">
+        <button class="btn" id="logout" type="button">Выйти</button>
+        <button class="btn danger" id="removeAccount" type="button">Удалить аккаунт</button>
+      </div>
+    </div>
+
+    <p class="note">Аккаунт хранится только в этом браузере, пароль — в виде хэша. На сервер ничего не отправляется, с приложением аккаунт не связан.</p>
+  </dialog>
+
+  <script src="wave.js?v=1.3.1"></script>
+  <script src="app.js?v=1.3.1"></script>
 </body>
 </html>
