@@ -1,0 +1,4 @@
+/* Без preflight: сброс стилей уже есть в styles.css, второй сломал бы остальную страницу. */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source("./");

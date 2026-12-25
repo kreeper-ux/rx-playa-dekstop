@@ -1,30 +1,11 @@
-/* RX Playa — сайт: звук колонок, эквалайзер, настроения и локальный аккаунт. 3D живёт в scene.js. */
+/* RX Playa — сайт: волна, музыка, эквалайзер, просмотр снимков и локальный аккаунт. Лента экранов живёт в src/gallery.tsx. */
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
 
-  const RX = (window.RX = window.RX || {});
+  const RX = window.RX;
 
-  /* ---------- Палитра волны: те же правила, что в приложении ---------- */
-  const toRgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
-  function toHsl([r, g, b]) {
-    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min, l = (max + min) / 2;
-    if (!d) return [0, 0, l];
-    const h = max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
-    return [h * 60, d / (1 - Math.abs(2 * l - 1)), l];
-  }
-  function fromHsl(h, s, l) {
-    const a = s * Math.min(l, 1 - l), turn = ((h % 360) + 360) % 360;
-    const f = (n) => { const k = (n + turn / 30) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
-    return [f(0), f(8), f(4)];
-  }
-  RX.palette = (list) => {
-    if (!list) return ['#fa2d48', '#ff7a3d', '#9a4dff'].map(toRgb);
-    const [h, s, l] = toHsl(toRgb(list[0]));
-    return [h, h + 38, h - 52].map((turn) => fromHsl(turn, Math.max(0.62, s), Math.min(0.62, Math.max(0.5, l))));
-  };
-
-  /* ---------- Звук: мелодия играет через настоящий 10-полосный эквалайзер ---------- */
+  /* ---------- Звук: отрывок трека играет через настоящий 10-полосный эквалайзер ---------- */
   const BANDS = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
   const PRESETS = [
     ['Flat', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
@@ -38,7 +19,7 @@
   async function prepare() {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     if (buffer) return;
-    const res = await fetch('assets/audio/wave.mp3');
+    const res = await fetch('assets/audio/how-do-you-do.mp3');
     if (!res.ok) throw new Error('Музыка не загрузилась');
     buffer = await ctx.decodeAudioData(await res.arrayBuffer());
     filters = BANDS.map((f, i) => { const n = ctx.createBiquadFilter(); n.type = i === 0 ? 'lowshelf' : i === 9 ? 'highshelf' : 'peaking'; n.frequency.value = f; n.Q.value = 1.1; n.gain.value = gains[i]; return n; });
@@ -64,14 +45,14 @@
         await ctx.resume();
         source = ctx.createBufferSource();
         source.buffer = buffer;
-        // Вступление звучит один раз, дальше по кругу идут такты со второго по восьмой.
+        // В файле секунды 14–24 трека и по 0,1 с запаса с краёв: стык повтора сведён, щелчка нет.
         source.loop = true;
-        source.loopStart = 2.4;
-        source.loopEnd = 19.2;
+        source.loopStart = 0.1;
+        source.loopEnd = 10.1;
         source.connect(filters[0]);
         volume.gain.cancelScheduledValues(ctx.currentTime);
         volume.gain.setValueAtTime(0.75, ctx.currentTime);
-        source.start(0, 1.8);
+        source.start(0, 0.1);
         playing = true;
       }
     } catch (err) {
@@ -80,20 +61,16 @@
     loading = false;
     document.querySelectorAll('[data-play]').forEach((b) => {
       b.setAttribute('aria-pressed', String(playing));
-      const text = b.querySelector('span');
-      if (text) text.textContent = playing ? 'Пауза' : 'Послушать колонки';
-      else b.setAttribute('aria-label', playing ? 'Моя волна: пауза' : 'Моя волна: включить музыку');
+      b.querySelector('span').textContent = playing ? 'Пауза' : 'Послушать';
     });
   }
   const band = (from, to) => { let s = 0; for (let i = from; i < to; i += 1) s += bins[i]; return s / (to - from) / 255; };
-  RX.sound = {
-    levels() {
-      if (!playing) return null;
-      analyser.getByteFrequencyData(bins);
-      const bass = band(1, 4), mid = band(8, 60), high = band(90, 260);
-      return { energy: Math.min(1, 0.35 + mid), bass: Math.max(0, bass - 0.5) * 2, mid: mid * 0.8, high: Math.min(1, high * 1.4) };
-    },
-  };
+  function levels() {
+    if (!playing) return null;
+    analyser.getByteFrequencyData(bins);
+    const bass = band(1, 4), mid = band(8, 60), high = band(90, 260);
+    return { energy: Math.min(1, 0.35 + mid), bass: Math.max(0, bass - 0.5) * 2, mid: mid * 0.8, high: Math.min(1, high * 1.4) };
+  }
   document.querySelectorAll('[data-play]').forEach((b) => b.addEventListener('click', toggle));
 
   const press = (group, active) => group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === active)));
@@ -122,10 +99,44 @@
     const b = ev.target.closest('button');
     if (!b) return;
     press($('moods'), b);
-    RX.setMood?.(b.dataset.color);
+    wave.setColors(b.dataset.color ? [b.dataset.color] : []);
+    if (calm.matches) draw(performance.now());
   });
 
-  RX.onShot = (at) => [...$('shotsCopy').children].forEach((el, i) => el.classList.toggle('on', i === at));
+  /* ---------- Волна ---------- */
+  const wave = new RX.WaveVisual(), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let seen = true, tick = 0;
+  wave.mount($('wave'));
+  const draw = (now) => {
+    const t = now / 1000;
+    wave.render(now, levels() || { energy: 0.6, bass: 0.16 + 0.12 * Math.sin(t * 1.9), mid: 0.16 + 0.1 * Math.sin(t * 1.3 + 1), high: 0.15 }, calm.matches);
+  };
+  // Рисуем, только пока волна на экране. Без музыки ей хватает половины кадров.
+  const loop = (now) => {
+    if (!seen || calm.matches) return;
+    tick += 1;
+    if (playing || tick % 2) draw(now);
+    requestAnimationFrame(loop);
+  };
+  new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(loop); }).observe($('wave'));
+  new ResizeObserver(() => { if (calm.matches) draw(performance.now()); }).observe($('wave'));
+  requestAnimationFrame(loop);
+
+  /* ---------- Просмотр снимка: лента и сетка открывают адрес #shot-имя ---------- */
+  const NAMES = { home: 'Главный экран RX Playa', nowplaying: 'Экран «Сейчас играет»', equalizer: 'Эквалайзер', library: 'Медиатека', wave: 'Экран «Моя волна»' };
+  const shot = $('shot');
+  function openShot() {
+    const name = location.hash.replace('#shot-', '');
+    if (!Object.hasOwn(NAMES, name)) { if (shot.open) shot.close(); return; }
+    const img = shot.querySelector('img');
+    img.src = `assets/shots/${name}.webp`;
+    img.alt = NAMES[name];
+    if (!shot.open) shot.showModal();
+  }
+  addEventListener('hashchange', openShot);
+  shot.addEventListener('click', () => shot.close());
+  shot.addEventListener('close', () => { if (location.hash.startsWith('#shot-')) history.replaceState(null, '', location.pathname + location.search); });
+  openShot();
 
   /* ---------- Аккаунт: живёт только в localStorage этого браузера ---------- */
   const USERS = 'rxsite.accounts.v1';

@@ -4,3 +4,10 @@ package.json
 HOSTING.txt
 .surgeignore
 downloads
+
+node_modules
+src
+tsconfig.json
+vite.config.ts
+components.json
+package-lock.json

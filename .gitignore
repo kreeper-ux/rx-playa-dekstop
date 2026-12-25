@@ -7,3 +7,5 @@ downloads/
 .surge/
 CNAME
 *.lnk
+
+node_modules/
