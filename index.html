@@ -14,33 +14,87 @@
   <meta property="og:image" content="https://kreeper-ux.github.io/rx-playa-dekstop/assets/shots/home.webp">
   <link rel="icon" type="image/svg+xml" href="assets/icons/app-icon.svg">
   <link rel="preload" href="assets/fonts/unbounded-lat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/unbounded-cyr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=1.3.2">
+  <link rel="stylesheet" href="styles.css?v=3d2">
+  <link rel="modulepreload" href="assets/vendor/three.min.js">
 </head>
 <body>
+  <a class="skip" href="#content">Перейти к содержанию</a>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
   <header class="header">
-    <a class="brand" href="./"><img src="assets/icons/logo-mark.svg" alt="" width="30" height="30">RX Playa</a>
+    <a class="brand" href="#top"><img src="assets/icons/logo-mark.svg" alt="" width="30" height="30">RX Playa</a>
     <nav aria-label="Разделы">
-      <a href="#features">Возможности</a>
-      <a href="#new">Что нового</a>
+      <a href="#wave">Моя волна</a>
+      <a href="#sound">Звук</a>
+      <a href="#screens">Экраны</a>
       <a href="#faq">Вопросы</a>
-      <button class="btn" id="accountBtn" type="button">Войти</button>
     </nav>
+    <div class="header-side">
+      <button class="btn quiet" id="accountBtn" type="button">Войти</button>
+      <a class="btn primary" href="https://github.com/kreeper-ux/rx-playa-dekstop/releases/download/v1.3.2/RX-Playa-Setup-1.3.2.exe">Скачать</a>
+    </div>
   </header>
 
-  <main>
-    <div class="hero">
-      <div class="wave" id="wave"></div>
-      <div class="hero-text">
-        <h1>RX Playa</h1>
-        <p>Музыкальный плеер для Windows. Включите волну, а следующий трек он подберёт сам.</p>
-        <a class="btn primary large" href="https://github.com/kreeper-ux/rx-playa-dekstop/releases/download/v1.3.2/RX-Playa-Setup-1.3.2.exe">Скачать бесплатно</a>
-        <small>Версия 1.3.2 для Windows 10 и 11, 180 МБ</small>
+  <main id="top">
+    <section class="stage hero" data-stage="hero">
+      <div class="pin">
+        <div class="copy">
+          <h1>Включите волну</h1>
+          <p>Бесплатный музыкальный плеер для Windows. Выберите настроение, а следующий трек он подберёт сам.</p>
+          <div class="actions">
+            <a class="btn primary large" href="https://github.com/kreeper-ux/rx-playa-dekstop/releases/download/v1.3.2/RX-Playa-Setup-1.3.2.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg>Скачать бесплатно</a>
+            <button class="btn glass large" type="button" data-play aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg><span>Послушать колонки</span></button>
+          </div>
+          <small>Версия 1.3.2 для Windows 10 и 11, 180 МБ</small>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="shot"><img src="assets/shots/home.webp" width="1440" height="900" alt="Главный экран RX Playa: «Моя волна», выбор настроения и быстрые миксы"></div>
+    <section class="stage" id="wave" data-stage="wave" style="--long: 1.5">
+      <div class="pin center">
+        <div class="copy">
+          <h2><button class="wave-play" type="button" data-play aria-pressed="false" aria-label="Моя волна: включить музыку"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>Моя волна</button></h2>
+          <p>Бесконечный поток под настроение или жанр. Плеер следит, чтобы треки не повторялись.</p>
+          <div class="chips" id="moods" role="group" aria-label="Настроение">
+            <button type="button" aria-pressed="true" data-color="">Любое</button>
+            <button type="button" aria-pressed="false" data-color="#ff6a5c">Энергия</button>
+            <button type="button" aria-pressed="false" data-color="#5fe3c0">Спокойствие</button>
+            <button type="button" aria-pressed="false" data-color="#9b8cff">Ночь</button>
+            <button type="button" aria-pressed="false" data-color="#6fc3ff">Фокус</button>
+            <button type="button" aria-pressed="false" data-color="#ff7eb6">Романтика</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section class="stage" id="sound" data-stage="parts" style="--long: 2.6">
+      <div class="pin side">
+        <div class="copy">
+          <h2>Звук до последнего винтика</h2>
+          <p>10 полос, 13 пресетов, выравнивание громкости и плавные переходы для ваших файлов. Включите музыку и сравните пресеты.</p>
+          <div class="eq" id="eqBars" aria-hidden="true"></div>
+          <div class="chips" id="presets" role="group" aria-label="Пресеты эквалайзера"></div>
+          <button class="btn glass" type="button" data-play aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg><span>Послушать колонки</span></button>
+        </div>
+        <div class="part" data-part="high"><span>Высокие, от 4 до 16 кГц</span></div>
+        <div class="part low" data-part="low"><span>Низкие, от 31 до 250 Гц</span></div>
+      </div>
+    </section>
+
+    <section class="stage" id="screens" data-stage="screens" style="--long: 4.6">
+      <div class="pin top">
+        <div class="shots-copy" id="shotsCopy">
+          <div class="on"><h2>Всё сразу под рукой</h2><p>Волна, быстрые миксы и исполнители на главном экране.</p></div>
+          <div><h2>Тексты в такт</h2><p>Строки подсвечиваются вместе с песней.</p></div>
+          <div><h2>Точная настройка</h2><p>Десять полос, пресеты и кроссфейд на одном экране.</p></div>
+          <div><h2>Своя медиатека</h2><p>Любимое, файлы с компьютера и недавние треки.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="content">
     <section class="block" id="features">
       <h2>Всё, что нужно для музыки</h2>
       <dl class="features">
@@ -53,7 +107,16 @@
       </dl>
     </section>
 
-    <div class="shot after"><img src="assets/shots/nowplaying.webp" width="1440" height="900" loading="lazy" alt="Экран «Сейчас играет»: обложка, управление и синхронный текст песни"></div>
+    <section class="block wide" id="shots">
+      <h2>Посмотрите вблизи</h2>
+      <div class="gallery">
+        <a href="assets/shots/home.webp"><img src="assets/shots/home-s.webp" srcset="assets/shots/home-s.webp 1200w, assets/shots/home.webp 2400w" sizes="(max-width: 1360px) 100vw, 1320px" width="2400" height="1500" loading="lazy" decoding="async" alt="Главный экран RX Playa: «Моя волна», выбор настроения и быстрые миксы"><span>Главная</span></a>
+        <a href="assets/shots/nowplaying.webp"><img src="assets/shots/nowplaying-s.webp" srcset="assets/shots/nowplaying-s.webp 1200w, assets/shots/nowplaying.webp 2400w" sizes="(max-width: 760px) 100vw, 650px" width="2400" height="1500" loading="lazy" decoding="async" alt="Экран «Сейчас играет»: обложка, управление и синхронный текст песни"><span>Сейчас играет</span></a>
+        <a href="assets/shots/equalizer.webp"><img src="assets/shots/equalizer-s.webp" srcset="assets/shots/equalizer-s.webp 1200w, assets/shots/equalizer.webp 2400w" sizes="(max-width: 760px) 100vw, 650px" width="2400" height="1500" loading="lazy" decoding="async" alt="Эквалайзер RX Playa: 10 полос, пресеты и кроссфейд"><span>Эквалайзер</span></a>
+        <a href="assets/shots/library.webp"><img src="assets/shots/library-s.webp" srcset="assets/shots/library-s.webp 1200w, assets/shots/library.webp 2400w" sizes="(max-width: 760px) 100vw, 650px" width="2400" height="1500" loading="lazy" decoding="async" alt="Медиатека RX Playa: любимые треки с обложками"><span>Медиатека</span></a>
+        <a href="assets/shots/wave.webp"><img src="assets/shots/wave-s.webp" srcset="assets/shots/wave-s.webp 1200w, assets/shots/wave.webp 2400w" sizes="(max-width: 760px) 100vw, 650px" width="2400" height="1500" loading="lazy" decoding="async" alt="Экран «Моя волна» с выбором настроения и жанра"><span>Моя волна</span></a>
+      </div>
+    </section>
 
     <section class="block split" id="new">
       <div>
@@ -74,6 +137,20 @@
         <details><summary>Работает ли эквалайзер для онлайн-треков?</summary><p>Нет. Эквалайзер, нормализация и плавные переходы действуют на локальные файлы и демо-треки. Для онлайн-треков доступны громкость, пауза и перемотка.</p></details>
         <details><summary>Что будет с моими данными при обновлении с 1.3.0?</summary><p>Локальная медиатека, любимое и настройки останутся. Удалятся только сохранённые треки SoundCloud: этого источника больше нет.</p></details>
         <details><summary>Аккаунт на сайте и в приложении один и тот же?</summary><p>Нет, они не связаны. Аккаунт на сайте живёт в этом браузере, аккаунт в приложении живёт на вашем компьютере.</p></details>
+      </div>
+    </section>
+    </div>
+
+    <section class="stage final" id="download" data-stage="final" style="--long: 1.25">
+      <div class="pin bottom">
+        <div class="copy">
+          <h2>Остальное сделает музыка</h2>
+          <p>Скачайте плеер, откройте и нажмите «Моя волна». Аккаунт и история хранятся только на вашем компьютере.</p>
+          <div class="actions">
+            <a class="btn primary large" href="https://github.com/kreeper-ux/rx-playa-dekstop/releases/download/v1.3.2/RX-Playa-Setup-1.3.2.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg>Скачать бесплатно</a>
+            <a class="btn glass large" href="https://github.com/kreeper-ux/rx-playa-dekstop/releases">Все версии</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -117,7 +194,8 @@
     <p class="note">Аккаунт хранится только в этом браузере, пароль — в виде хэша. На сервер ничего не отправляется, с приложением аккаунт не связан.</p>
   </dialog>
 
-  <script src="wave.js?v=1.3.2"></script>
-  <script src="app.js?v=1.3.2"></script>
+  <script src="app.js?v=3d2" defer></script>
+  <script type="module" src="scene.js?v=3d2" onerror="document.documentElement.classList.add('no-3d')"></script>
+  <noscript><style>#stage, .stage [data-play], .chips, .part { display: none } .shots-copy > div { position: static; opacity: 1 }</style></noscript>
 </body>
 </html>
