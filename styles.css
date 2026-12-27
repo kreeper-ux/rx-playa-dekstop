@@ -67,6 +67,8 @@ img { display: block; max-width: 100%; height: auto; }
 .header nav { display: flex; gap: 28px; font-size: 15px; font-weight: 600; }
 .header nav a { color: #c9c9d0; text-decoration: none; padding: 10px 0; }
 .header nav a:hover { color: #fff; }
+.header nav { transition: opacity 0.25s, visibility 0.25s; }
+.docked .header nav { opacity: 0; visibility: hidden; }
 .header-side { justify-self: end; display: flex; gap: 8px; }
 .btn.quiet { background: none; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
 .btn.quiet:hover { background: rgba(255, 255, 255, 0.1); }
@@ -116,8 +118,8 @@ h1 { font: 700 clamp(38px, 6.2vw, 92px)/1.04 "Unbounded", "Manrope", sans-serif;
 .gallery a { text-decoration: none; font-weight: 600; color: var(--text-2); }
 .gallery a:hover { color: #fff; }
 .gallery img { width: 100%; margin-bottom: 12px; border-radius: 14px; border: 1px solid var(--line); }
-.block { width: var(--page); margin: 0 auto; padding: 112px 0 0; }
-.block.wide { width: min(1320px, 100% - 40px); }
+.section { width: var(--page); margin: 0 auto; padding: 112px 0 0; }
+.section.wide { width: min(1320px, 100% - 40px); }
 h2 { font: 600 clamp(26px, 3.6vw, 38px)/1.2 "Unbounded", "Manrope", sans-serif; letter-spacing: -0.03em; text-wrap: balance; }
 .lead { margin-top: 14px; color: var(--text-2); max-width: 58ch; }
 .features { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; margin-top: 44px; }
@@ -143,6 +145,14 @@ details p { padding: 0 36px 20px 0; color: var(--text-2); }
 .footer div { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .footer a { color: var(--text-2); text-decoration: none; }
 .footer a:hover { color: #fff; }
+
+/* Нижний док: сменяет меню шапки после первого экрана */
+.dock { position: fixed; z-index: 10; inset: auto 0 max(18px, env(safe-area-inset-bottom)); display: flex; justify-content: center; pointer-events: none; transition: opacity 0.3s, translate 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s; }
+.dock > * { pointer-events: auto; }
+.dock[data-shown="false"] { opacity: 0; translate: 0 40px; visibility: hidden; }
+.dock[data-shown="false"] > * { pointer-events: none; }
+.dock :focus-visible { border-radius: 99px; }
+.docked .footer { padding-bottom: 112px; }
 
 /* Аккаунт */
 dialog { width: min(420px, calc(100% - 32px)); padding: 30px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); }
@@ -185,11 +195,11 @@ input:focus { outline: none; border-color: rgba(255, 255, 255, 0.55); }
   .chips { gap: 6px; }
   .chips button { padding: 0 14px; font-size: 14.5px; }
   .gallery, .features, .split { grid-template-columns: 1fr; gap: 30px; }
-  .block { padding-top: 80px; }
+  .section { padding-top: 80px; }
   .final { padding-block: 110px 80px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   dialog[open] { animation: none; }
-  .eq i { transition: none; }
+  .eq i, .dock { transition: none; }
 }

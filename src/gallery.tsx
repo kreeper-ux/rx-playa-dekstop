@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 
 import { ArcGallery, type ArcItem } from "@/components/ui/arc-gallery";
-import "./gallery.css";
 
 const SCREENS: ArcItem[] = [
   { title: "Главная", caption: "Волна, быстрые миксы и исполнители сразу после запуска.", image: "home" },

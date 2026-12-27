@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-// Страница остаётся обычным HTML для GitHub Pages, собирается только галерея: assets/gallery/gallery.js и gallery.css.
+// Страница остаётся обычным HTML для GitHub Pages, собираются только галерея и док: assets/gallery/gallery.js и gallery.css.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
@@ -12,7 +12,7 @@ export default defineConfig({
   build: {
     outDir: "assets/gallery",
     rollupOptions: {
-      input: "src/gallery.tsx",
+      input: "src/main.tsx",
       output: { entryFileNames: "gallery.js", assetFileNames: "gallery.[ext]" },
     },
   },

@@ -1,4 +1,4 @@
-/* RX Playa — сайт: волна, музыка, эквалайзер, просмотр снимков и локальный аккаунт. Лента экранов живёт в src/gallery.tsx. */
+/* RX Playa — сайт: волна, музыка, эквалайзер, просмотр снимков и локальный аккаунт. Лента экранов живёт в src/gallery.tsx, нижний док в src/dock.tsx. */
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -63,6 +63,7 @@
       b.setAttribute('aria-pressed', String(playing));
       b.querySelector('span').textContent = playing ? 'Пауза' : 'Послушать';
     });
+    dispatchEvent(new CustomEvent('rx:play', { detail: playing }));
   }
   const band = (from, to) => { let s = 0; for (let i = from; i < to; i += 1) s += bins[i]; return s / (to - from) / 255; };
   function levels() {

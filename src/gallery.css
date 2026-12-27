@@ -2,3 +2,26 @@
 @layer theme, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source("./");
+
+/* Цвета shadcn в тонах сайта. Сайт всегда тёмный, поэтому класс dark стоит на <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+:root {
+  --background: #0b0b0d;
+  --foreground: #f7f7f8;
+  --card: #1a1a1f;
+  --muted: #2f2f37;
+  --muted-foreground: #a9a9b2;
+  --popover: #f7f7f8;
+  --popover-foreground: #0b0b0d;
+  --border: #33333b;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-border: var(--border);
+}
