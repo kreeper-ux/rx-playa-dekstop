@@ -156,6 +156,11 @@
     return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: 310000 }, key, 256));
   }
 
+  // Вход показывает карточка из src/login.tsx. Пока она не загрузилась, работает обычная форма.
+  let card = null, loaded = false;
+  const loadCard = () => (card = card || import('./assets/gallery/login.js?v=6').then((m) => { m.mount(accounts); loaded = true; }).catch((err) => { card = null; console.warn('Окно входа не загрузилось:', err.message); }));
+  const view = () => { dialog.dataset.view = current() ? 'profile' : loaded && crypto.subtle && mode === 'login' ? 'card' : mode; };
+
   function setMode(next) {
     mode = next;
     const reg = mode === 'register';
@@ -165,6 +170,7 @@
     $('accountSubmit').textContent = reg ? 'Создать аккаунт' : 'Войти';
     form.elements.password.autocomplete = reg ? 'new-password' : 'current-password';
     error.hidden = true;
+    view();
   }
 
   function refresh() {
@@ -172,12 +178,34 @@
     $('accountBtn').textContent = user ? user.name : 'Войти';
     $('guest').hidden = !!user;
     $('profile').hidden = !user;
+    dispatchEvent(new Event('rx:account'));
     if (!user) { setMode(mode); return; }
+    view();
     $('accountTitle').textContent = 'Аккаунт';
     $('avatar').textContent = user.name.slice(0, 1).toUpperCase();
     $('profileName').textContent = user.name;
     $('profileEmail').textContent = user.email;
   }
+
+  async function check(email, password) {
+    const user = users()[email.trim().toLowerCase()];
+    return user && user.hash === await hash(password, user.salt) ? user : null;
+  }
+
+  function signIn(email) {
+    localStorage.setItem(SESSION, email);
+    refresh();
+    dialog.close();
+  }
+
+  // key — секрет одноразовых кодов, он есть только у аккаунтов с двухшаговой проверкой.
+  function setKey(key) {
+    const all = users();
+    all[localStorage.getItem(SESSION)].key = key;
+    localStorage.setItem(USERS, JSON.stringify(all));
+    refresh();
+  }
+  const accounts = { check, signIn, setKey, current, register: () => setMode('register') };
 
   async function submit() {
     const email = form.elements.email.value.trim().toLowerCase();
@@ -191,10 +219,11 @@
       all[email] = { email, name: form.elements.name.value.trim() || email.split('@')[0], salt, hash: await hash(password, salt) };
       localStorage.setItem(USERS, JSON.stringify(all));
     } else {
-      const user = all[email];
-      if (!user || user.hash !== await hash(password, user.salt)) throw new Error('Неверная почта или пароль. Аккаунт, созданный в другом браузере, здесь не найдётся.');
+      const user = await check(email, password);
+      if (!user) throw new Error('Неверная почта или пароль. Аккаунт, созданный в другом браузере, здесь не найдётся.');
+      if (user.key) throw new Error('Проверка кода не загрузилась. Обновите страницу и попробуйте ещё раз.');
     }
-    localStorage.setItem(SESSION, email);
+    return email;
   }
 
   form.addEventListener('submit', async (ev) => {
@@ -202,10 +231,8 @@
     error.hidden = true;
     $('accountSubmit').disabled = true;
     try {
-      await submit();
+      signIn(await submit());
       form.reset();
-      refresh();
-      dialog.close();
     } catch (err) {
       error.textContent = err.message;
       error.hidden = false;
@@ -214,8 +241,18 @@
   });
 
   dialog.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
-  $('accountBtn').addEventListener('click', () => { refresh(); dialog.showModal(); });
-  $('accountClose').addEventListener('click', () => dialog.close());
+  $('accountBtn').addEventListener('pointerenter', loadCard);
+  $('accountBtn').addEventListener('click', async () => {
+    // Медленная сеть не держит окно закрытым: через две секунды откроется обычная форма.
+    await Promise.race([loadCard(), new Promise((done) => setTimeout(done, 2000))]);
+    if (dialog.open) return;
+    mode = 'login';
+    refresh();
+    dialog.showModal();
+    // На телефоне клавиатура закрыла бы карточку, там поле выбирают касанием.
+    if (dialog.dataset.view === 'card' && matchMedia('(pointer: fine)').matches) dialog.querySelector('#login input').focus();
+  });
+  dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
   dialog.addEventListener('mousedown', (ev) => { if (ev.target === dialog) dialog.close(); });
   $('logout').addEventListener('click', () => { localStorage.removeItem(SESSION); refresh(); });
   $('removeAccount').addEventListener('click', () => {

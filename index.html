@@ -16,8 +16,8 @@
   <link rel="preload" href="assets/fonts/unbounded-lat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/unbounded-cyr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="assets/gallery/gallery.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="assets/gallery/gallery.css?v=6">
 </head>
 <body>
   <a class="skip" href="#shots">Перейти к содержанию</a>
@@ -140,9 +140,11 @@
   </footer>
 
   <dialog id="account" aria-labelledby="accountTitle">
+    <div class="login"><button class="close" type="button" data-close aria-label="Закрыть">×</button><div id="login"></div></div>
+
     <div class="dialog-head">
       <h2 id="accountTitle">Вход</h2>
-      <button class="close" id="accountClose" type="button" aria-label="Закрыть">×</button>
+      <button class="close" type="button" data-close aria-label="Закрыть">×</button>
     </div>
 
     <div id="guest">
@@ -161,6 +163,7 @@
 
     <div id="profile" hidden>
       <div class="profile"><span class="avatar" id="avatar"></span><div><b id="profileName"></b><span id="profileEmail"></span></div></div>
+      <div id="twoStep"></div>
       <div class="profile-actions">
         <button class="btn" id="logout" type="button">Выйти</button>
         <button class="btn danger" id="removeAccount" type="button">Удалить аккаунт</button>
@@ -175,9 +178,9 @@
     <img width="2400" height="1500" alt="">
   </dialog>
 
-  <script src="wave.js?v=5" defer></script>
-  <script src="app.js?v=5" defer></script>
-  <script type="module" src="assets/gallery/gallery.js?v=5"></script>
+  <script src="wave.js?v=6" defer></script>
+  <script src="app.js?v=6" defer></script>
+  <script type="module" src="assets/gallery/gallery.js?v=6"></script>
   <noscript><style>[data-play], .chips { display: none }</style></noscript>
 </body>
 </html>

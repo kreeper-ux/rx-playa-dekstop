@@ -41,13 +41,18 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 0; background: var(--bg); }
 body { margin: 0; font: 400 17px/1.55 "Manrope", "Segoe UI", system-ui, sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
-h1, h2, h3, p, dl, dd { margin: 0; }
-a { color: inherit; }
-button, input { font: inherit; color: inherit; }
-button { border: 0; background: none; padding: 0; cursor: pointer; }
+/* Сброс лежит в слабом слое, чтобы классы Tailwind из src/ могли его переопределить. */
+@layer base, theme, utilities;
+@layer base {
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  a { color: inherit; }
+  button, input { font: inherit; color: inherit; }
+  button { border: 0; background: none; padding: 0; cursor: pointer; }
+  .login input { border: 0; padding: 0; }
+}
 img { display: block; max-width: 100%; height: auto; }
 [hidden] { display: none !important; }
-:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 6px; }
+:where(:not(.login form *)):focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 6px; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border-radius: 99px; font-weight: 700; font-size: 15px; line-height: 1.2; text-decoration: none; white-space: nowrap; background: var(--surface-2); transition: background 0.15s; }
 .btn:hover { background: #2a2a30; }
@@ -120,7 +125,7 @@ h1 { font: 700 clamp(38px, 6.2vw, 92px)/1.04 "Unbounded", "Manrope", sans-serif;
 .gallery img { width: 100%; margin-bottom: 12px; border-radius: 14px; border: 1px solid var(--line); }
 .section { width: var(--page); margin: 0 auto; padding: 112px 0 0; }
 .section.wide { width: min(1320px, 100% - 40px); }
-h2 { font: 600 clamp(26px, 3.6vw, 38px)/1.2 "Unbounded", "Manrope", sans-serif; letter-spacing: -0.03em; text-wrap: balance; }
+h2:where(:not(.login *)) { font: 600 clamp(26px, 3.6vw, 38px)/1.2 "Unbounded", "Manrope", sans-serif; letter-spacing: -0.03em; text-wrap: balance; }
 .lead { margin-top: 14px; color: var(--text-2); max-width: 58ch; }
 .features { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; margin-top: 44px; }
 .features dt { font-weight: 700; font-size: 19px; }
@@ -166,11 +171,11 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.68); }
 .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 20px; border-radius: 12px; background: var(--bg); }
 .tabs button { min-height: 40px; border-radius: 9px; font-size: 15px; font-weight: 600; color: var(--text-2); }
 .tabs button[aria-selected="true"] { background: var(--surface-2); color: #fff; }
-form { display: grid; gap: 14px; }
-label { display: grid; gap: 6px; font-size: 14.5px; font-weight: 600; }
-input { width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 12px; border: 1px solid transparent; background: var(--surface-2); font-size: 16px; font-weight: 500; }
-input::placeholder { color: var(--text-3); }
-input:focus { outline: none; border-color: rgba(255, 255, 255, 0.55); }
+#guest form, .twostep { display: grid; gap: 14px; }
+#guest label, .twostep label { display: grid; gap: 6px; font-size: 14.5px; font-weight: 600; }
+#guest input, .twostep input { width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 12px; border: 1px solid transparent; background: var(--surface-2); font-size: 16px; font-weight: 500; }
+#guest input::placeholder, .twostep input::placeholder { color: var(--text-3); }
+#guest input:focus, .twostep input:focus { outline: none; border-color: rgba(255, 255, 255, 0.55); }
 .error { padding: 10px 13px; border-radius: 12px; font-size: 14.5px; color: #ffb3bd; background: rgba(255, 69, 96, 0.14); }
 .note { margin-top: 18px; font-size: 14px; line-height: 1.5; color: var(--text-3); }
 .profile { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
@@ -180,6 +185,23 @@ input:focus { outline: none; border-color: rgba(255, 255, 255, 0.55); }
 .profile span:not(.avatar) { font-size: 14.5px; color: var(--text-2); }
 .profile-actions { display: grid; gap: 8px; }
 .danger { color: #ff8292; }
+
+/* Вход: карточка SplitField из src/login.tsx сама себе окно, рамка диалога ей не нужна */
+.login { display: none; position: relative; }
+.login > .close { position: absolute; z-index: 1; top: 24px; right: 22px; margin: 0; }
+#account[data-view="card"] { width: min(384px, calc(100% - 32px)); padding: 0; border: 0; background: none; border-radius: 24px; }
+#account[data-view="card"][open] { animation: none; }
+#account[data-view="card"]::backdrop { background: rgba(0, 0, 0, 0.5); }
+#account[data-view="card"] > :not(.login) { display: none; }
+#account[data-view="card"] > .login { display: block; }
+@media (min-height: 640px) { #account[data-view="card"] { overflow: visible; } }
+
+/* Двухшаговая проверка в профиле */
+.twostep { margin-bottom: 14px; padding: 18px; border-radius: 16px; background: var(--bg); }
+.twostep p { font-size: 14.5px; line-height: 1.45; color: var(--text-2); }
+.twostep code { font: 600 15px/1.6 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
+.qr { justify-self: center; width: 184px; border-radius: 12px; overflow: hidden; }
+.qr svg { display: block; width: 100%; height: auto; }
 
 @media (max-width: 760px) {
   body { font-size: 16px; }
